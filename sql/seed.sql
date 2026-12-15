@@ -1,0 +1,16 @@
+INSERT INTO products VALUES('P001','Safety helmet','Safety',20,180);
+INSERT INTO movements VALUES(1,'P001','2026-01-01',45);
+INSERT INTO products VALUES('P002','Work gloves','Safety',25,65);
+INSERT INTO movements VALUES(2,'P002','2026-01-01',12);
+INSERT INTO products VALUES('P003','Bearing kit','Parts',12,450);
+INSERT INTO movements VALUES(3,'P003','2026-01-01',8);
+INSERT INTO products VALUES('P004','Cable roll','Electrical',10,850);
+INSERT INTO movements VALUES(4,'P004','2026-01-01',26);
+INSERT INTO products VALUES('P005','LED lamp','Electrical',15,220);
+INSERT INTO movements VALUES(5,'P005','2026-01-01',5);
+INSERT INTO products VALUES('P006','Filter cartridge','Parts',15,310);
+INSERT INTO movements VALUES(6,'P006','2026-01-01',34);
+INSERT INTO products VALUES('P007','Safety boots','Safety',20,650);
+INSERT INTO movements VALUES(7,'P007','2026-01-01',18);
+INSERT INTO products VALUES('P008','Tool set','Tools',8,1200);
+INSERT INTO movements VALUES(8,'P008','2026-01-01',11);

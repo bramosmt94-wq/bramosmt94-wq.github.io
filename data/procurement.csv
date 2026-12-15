@@ -1,0 +1,4 @@
+id,description,department,amount,status
+101,Safety helmets,Operations,8100,Pending
+102,Network equipment,IT,24500,Approved
+103,Bearing kits,Maintenance,5400,Ordered

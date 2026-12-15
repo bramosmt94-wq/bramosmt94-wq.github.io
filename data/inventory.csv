@@ -1,0 +1,9 @@
+sku,name,category,stock,reorder_level,unit_cost
+P001,Safety helmet,Safety,45,20,180
+P002,Work gloves,Safety,12,25,65
+P003,Bearing kit,Parts,8,12,450
+P004,Cable roll,Electrical,26,10,850
+P005,LED lamp,Electrical,5,15,220
+P006,Filter cartridge,Parts,34,15,310
+P007,Safety boots,Safety,18,20,650
+P008,Tool set,Tools,11,8,1200

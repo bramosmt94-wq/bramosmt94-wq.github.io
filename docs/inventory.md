@@ -1,0 +1,3 @@
+# Retail inventory system
+Products (1) → (many) Movements. Product SKU is primary key; movement SKU is a foreign key. Stock = sum of signed movements. Reorder if stock <= reorder level. Valuation = stock × unit cost. The browser demo persists movements as stock balances locally; SQLite source separately demonstrates relational event storage. The prototypes are not synchronised and are not production systems.
+Run `sqlite3 inventory.sqlite` from sql/ then `.read queries.sql`; or use Python sqlite3. Rebuild from schema.sql and seed.sql. The insertion trigger blocks negative stock; production extensions should also restrict updates/deletions and add transaction concurrency control.
