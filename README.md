@@ -2,6 +2,12 @@
 
 A static GitHub Pages portfolio featuring six practical learning projects using simulated business data. Final year BSc Informatics at UNISA: 2027; expected formal graduation: 2028. The demonstrations use fictional records and are not production systems.
 
+## Featured engineering case study: LedgerLab
+
+[Source, architecture and tests](projects/ledger/README.md) · [Case study](https://bramosmt94-wq.github.io/projects/ledger/)
+
+A Node.js / SQLite REST API with integer-cent transfers, atomic updates, idempotency, persistence, automated tests and a local browser client. Includes a Dockerfile and CI workflow. Fictional accounts only.
+
 ## Run
 Extract the ZIP, then open `index.html` in a browser. All six demos are embedded in the page. Keep the accompanying folders alongside it to access the Excel workbook, SQL database, Python script and documentation. Browser storage is local to the browser and origin. No server or dependencies are required.
 

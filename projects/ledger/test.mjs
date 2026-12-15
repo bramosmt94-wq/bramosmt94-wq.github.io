@@ -1,0 +1,16 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createLedger } from './ledger.mjs';
+import { createServer } from './server.mjs';
+const input={sender:'A100',recipient:'A200',cents:1250,requestKey:'test-key-001'};
+const total=l=>l.accounts().reduce((s,a)=>s+a.balance_cents,0);
+test('transfer debits and credits exact cents and preserves total',()=>{const l=createLedger();try{const initial=total(l);assert.equal(l.transfer(input).replayed,false);assert.equal(l.accounts()[0].balance_cents,248750);assert.equal(l.accounts()[1].balance_cents,151250);assert.equal(total(l),initial);assert.equal(l.history().length,1);}finally{l.close();}});
+test('insufficient funds rolls back all changes',()=>{const l=createLedger();try{const before=l.accounts();assert.throws(()=>l.transfer({...input,cents:999999}),/Insufficient/);assert.deepEqual(l.accounts(),before);assert.equal(l.history().length,0);}finally{l.close();}});
+test('idempotency prevents duplicate debit and rejects conflicting reuse',()=>{const l=createLedger();try{l.transfer(input);const before=l.accounts();assert.equal(l.transfer(input).replayed,true);assert.throws(()=>l.transfer({...input,cents:2}),/already used/);assert.deepEqual(l.accounts(),before);assert.equal(l.history().length,1);}finally{l.close();}});
+test('invalid amounts and same-account transfers fail',()=>{const l=createLedger();try{for(const cents of [0,-1,1.2,'12',NaN])assert.throws(()=>l.transfer({...input,cents}),/required/);assert.throws(()=>l.transfer({...input,recipient:'A100'}),/required/);}finally{l.close();}});
+test('unknown and injection-like account IDs cannot change balances',()=>{const l=createLedger();try{const before=l.accounts();assert.throws(()=>l.transfer({...input,sender:"' OR 1=1 --"}),/not found/);assert.deepEqual(l.accounts(),before);}finally{l.close();}});
+test('file-backed balances survive reopening',()=>{const dir=mkdtempSync(join(tmpdir(),'ledger-')),p=join(dir,'db.sqlite');try{let l=createLedger(p);l.transfer(input);l.close();l=createLedger(p);try{assert.equal(l.history().length,1);assert.equal(l.accounts()[0].balance_cents,248750);}finally{l.close();}}finally{rmSync(dir,{recursive:true,force:true});}});
+test('HTTP endpoints return expected statuses and JSON',async()=>{const l=createLedger(),s=createServer(l);await new Promise(r=>s.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+s.address().port;const post=(v)=>fetch(base+'/api/transfers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});try{assert.equal((await fetch(base+'/')).status,200);assert.equal((await (await fetch(base+'/api/accounts')).json()).length,3);assert.equal((await post(input)).status,201);assert.equal((await post(input)).status,200);assert.equal((await post({...input,cents:1})).status,409);assert.equal((await post({...input,cents:-2})).status,400);assert.equal((await fetch(base+'/unknown')).status,404);assert.equal((await (await fetch(base+'/api/transfers')).json()).length,1);}finally{await new Promise(r=>s.close(r));l.close();}});
